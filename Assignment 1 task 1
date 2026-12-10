@@ -1,0 +1,11 @@
+#include <iostream>
+using namespace std;
+int Recurs(int n, int b){
+    if (n == 0) return 0;
+    return (n%b) + Recurs(n/b, b);
+}
+int main() {
+    int x = 807; 
+    cout << Recurs(x, 10)<<endl;
+    cout << Recurs(x, 2);
+}
