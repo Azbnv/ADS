@@ -1,0 +1,25 @@
+#include <iostream>
+using namespace std;
+int callsG = 0;
+int G(int n, int p, int q) {
+    callsG++;
+    if (n == 0){
+        return p;
+    }
+    if (n == 1){
+        return q;
+    }
+    return G(n - 1, p, q) + G(n - 2, p, q);
+}
+int main() {
+    int p, q;
+    int n;
+    cin >> p >> q >> n;
+    if (n < 0) {
+        cout << "Error: n must be >= 0" << endl;
+        return 0;
+    }
+
+    int res = G(n, p, q);
+    cout << res << " (calls: " << callsG << ")" << endl;
+}
