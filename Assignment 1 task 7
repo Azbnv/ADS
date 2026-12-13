@@ -1,0 +1,33 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int calls = 0;
+
+void subsets(int num, int n, int k, string ans) {
+    if (k == 0) {
+        cout << "{" << ans << "} ";
+        calls++;
+        return;
+    }
+    if (num > n) {
+        return;
+    }
+    string nextAns = (ans == "") ? to_string(num) : ans + "," + to_string(num);
+    subsets(num + 1, n, k - 1, nextAns);
+    subsets(num + 1, n, k, ans);
+}
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    if (k < 0 || n < 0 || k > n) {
+        cout << "Invalid input" << endl;
+        return 0;
+    }
+
+    subsets(1, n, k, "");
+    cout <<endl<< calls<<" Subsets" << endl;
+    return 0;
+}
