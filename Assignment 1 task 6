@@ -1,0 +1,24 @@
+#include <iostream>
+using namespace std;
+
+int movesCount = 0;
+
+void hanoi(int n, char from, char to, char aux) {
+    if (n == 0) return;
+    hanoi(n - 1, from, aux, to);
+    cout << "disk " << n << ": " << from << "->" << to << endl;
+    movesCount++;
+    hanoi(n - 1, aux, to, from);
+}
+
+int main() {
+    int n;
+    cin >> n;
+    if (n < 0) {
+        cout << "Error: n must be >= 0" << endl;
+        return 0;
+    }
+    hanoi(n, 'A', 'C', 'B');
+    cout << movesCount << endl;
+    return 0;
+}
