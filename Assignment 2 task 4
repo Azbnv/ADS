@@ -1,0 +1,74 @@
+import java.util.Scanner;
+
+public class MyQueue {
+    private int[] data;
+    private int front;
+    private int rear;
+    private int count;
+
+    public MyQueue() {
+        this.data = new int[4];
+        this.front = 0;
+        this.rear = 0;
+        this.count = 0;
+    }
+
+    public void enqueue(int value) {
+        if (count == data.length) {
+            int[] bigger = new int[data.length * 2];
+            for (int i = 0; i < count; i++) {
+                bigger[i] = data[(front + i) % data.length];
+            }
+            data = bigger;
+            front = 0;
+            rear = count;
+        }
+        data[rear] = value;
+        rear = (rear + 1) % data.length;
+        count++;
+    }
+
+    public int dequeue() {
+        if (count == 0) {
+            throw new IllegalStateException("Queue is empty");
+        }
+        int value = data[front];
+        front = (front + 1) % data.length;
+        count--;
+        return value;
+    }
+
+    public int size() {
+        return count;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        if (!scanner.hasNextInt()) {
+            return;
+        }
+        int n = scanner.nextInt();
+
+        if (n <= 0) {
+            System.out.println("thrown away:");
+            System.out.println("last card: none");
+            return;
+        }
+
+        MyQueue queue = new MyQueue();
+        for (int i = 1; i <= n; i++) {
+            queue.enqueue(i);
+        }
+
+        System.out.print("thrown away:");
+        while (queue.size() > 1) {
+            int thrown = queue.dequeue();
+            System.out.print(" " + thrown);
+            int moved = queue.dequeue();
+            queue.enqueue(moved);
+        }
+        System.out.println();
+
+        System.out.println("last card: " + queue.dequeue());
+    }
+}
